@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANYRACE // PIXEL CITY — Play Everywhere</title>
+  <meta name="description" content="AnyRace // Pixel City — an open-world retro pixel-art arcade racer on real OpenStreetMap streets with live map import, DEM hills, bridges, and boats." />
+  <meta name="theme-color" content="#070b10" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated pixel skyline backdrop -->
+  <canvas id="bg-canvas" class="px-canvas bg-canvas" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <main class="frame">
+    <!-- ========== STICKY TOP BAR ========== -->
+    <header class="top-bar">
+      <div class="top-left">
+        <a href="#top" class="brand-mini">ANYRACE</a>
+        <span class="pill pill-amber">v<span data-cfg="version">0.8.4</span></span>
+        <span class="pill pill-cyan hide-sm">BROWSER • WEBGL</span>
+      </div>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="#features">FEATURES</a>
+        <a href="#maps">MAPS</a>
+        <a href="#changelog">CHANGELOG</a>
+        <a href="#release">RELEASE</a>
+        <a href="#support">SUPPORT</a>
+        <button id="sfx-toggle" class="pill pill-btn" type="button" aria-pressed="false">SFX: OFF</button>
+      </nav>
+    </header>
+
+    <!-- ========== BAND 1: SPLIT WIDESCREEN HERO ========== -->
+    <section id="top" class="hero-split">
+      <div class="hero-copy">
+        <h1 class="sr-only">AnyRace</h1>
+        <canvas id="logo-canvas" class="px-canvas logo-canvas" aria-label="AnyRace"></canvas>
+        <div class="logo-sub">PIXEL CITY</div>
+        <p class="tagline"><span class="blink">▶</span> PLAY EVERYWHERE <span class="blink">◀</span></p>
+        <p class="hero-lead">
+          Drop a pin anywhere on Earth and race real <b>OpenStreetMap</b> streets, <b>DEM hills</b>, recessed rivers, suspension bridges &amp; pixel boats — right in your browser.
+        </p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" data-cfg-href="playUrl" href="#">▶ PLAY NOW</a>
+          <a class="btn" data-cfg-href="repoUrl" href="#" target="_blank" rel="noopener">◆ GITHUB</a>
+          <a class="btn btn-ghost" href="#changelog">v<span data-cfg="version">0.8.4</span> NOTES</a>
+        </div>
+        <div class="press-start">PRESS <kbd>ENTER</kbd> TO START &nbsp;•&nbsp; CLICK CAM-01 TO DRIVE</div>
+      </div>
+
+      <div class="hero-stage">
+        <div class="monitor">
+          <div class="monitor-head">
+            <span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-cyan"></span>
+            <span class="monitor-title">LIVE FEED // CAM-01 TOP-DOWN</span>
+            <span class="rec">● REC</span>
+          </div>
+          <div class="monitor-screen" id="monitor-screen">
+            <canvas id="hero-canvas" class="px-canvas hero-canvas" aria-label="Animated top-down view of a car driving through Pixel City"></canvas>
+            <div class="hud-overlay">
+              <div class="hud-lap" id="hud-left">LAP <span id="hud-lap">1</span>/3</div>
+              <button id="demo-toggle" class="hud-demo-btn" type="button">▶ DRIVE DEMO</button>
+              <div class="hud-nitro" id="hud-nitro" hidden><div class="hud-nitro-fill" id="hud-nitro-fill"></div></div>
+              <div class="hud-demo-hint" id="hud-demo-hint" hidden>↑↓ / W S LANE  •  SPACE NITRO  •  ESC AUTO</div>
+              <div class="hud-speed"><span id="hud-speed">000</span><small>KM/H</small></div>
+            </div>
+            <div class="demo-gameover" id="demo-gameover" hidden>
+              <div class="go-title">WRECKED!</div>
+              <div class="go-stats">SCORE <b id="go-score">0</b>  •  BEST <b id="go-best">0</b></div>
+              <div class="go-actions">
+                <button class="btn btn-primary" id="demo-retry" type="button">▶ RETRY</button>
+                <button class="btn" id="demo-exit" type="button">ESC AUTO</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="telemetry-strip">
+          <div class="tele-cell"><span class="tele-val">10+</span><span class="tele-lbl">CARS • FWD/RWD/AWD</span></div>
+          <div class="tele-cell"><span class="tele-val">4×4 KM</span><span class="tele-lbl">LIVE OSM IMPORT</span></div>
+          <div class="tele-cell"><span class="tele-val">~13 M</span><span class="tele-lbl">DEM HEIGHTMAP</span></div>
+          <div class="tele-cell"><span class="tele-val">96/96</span><span class="tele-lbl">TESTS PASSING</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== BAND 2: v0.8.4 FEATURE PILLARS (3-COL SHOWCASE) ========== -->
+    <section id="features" class="band">
+      <div class="band-head">
+        <span class="panel-idx">01</span>
+        <h2>WHAT'S NEW IN v<span data-cfg="version">0.8.4</span></h2>
+        <span class="band-rule"></span>
+        <span class="tag tag-green">LATEST UPDATE</span>
+      </div>
+
+      <div class="pillar-row">
+        <article class="panel pillar">
+          <div class="panel-head"><span class="pillar-num">A</span><h3>LIVE OSM MAP IMPORT</h3></div>
+          <div class="panel-body">
+            <p class="lead">Pick any real-world city or mountain pass straight inside the game with Nominatim search and Overpass scraping.</p>
+            <ul class="feat-list">
+              <li><span class="ico">◈</span> Square, Circle &amp; Custom Box up to 4×4 km</li>
+              <li><span class="ico">◈</span> Saved locally in IndexedDB across reloads</li>
+              <li><span class="ico">◈</span> Instant preset &amp; random races on every import</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="panel panel-cyan pillar">
+          <div class="panel-head"><span class="pillar-num">B</span><h3>WATER, ISLANDS &amp; BRIDGES</h3></div>
+          <div class="panel-body">
+            <p class="lead">Recessed rivers, nested island-pond hierarchy, suspension/arch bridges &amp; smooth riverfront guardrails.</p>
+            <ul class="feat-list">
+              <li><span class="ico">◈</span> Dry island cutouts &amp; stream culvert decks</li>
+              <li><span class="ico">◈</span> Sloped parapets &amp; S-curve bridge turnoff ramps</li>
+              <li><span class="ico">◈</span> Moored ships, cruising sailboats &amp; water rescue</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="panel panel-green pillar">
+          <div class="panel-head"><span class="pillar-num">C</span><h3>DEM HILLS, SKY &amp; GAMEPAD</h3></div>
+          <div class="panel-body">
+            <p class="lead">True 1:1 elevation from AWS Terrarium DEM tiles paired with a living day-to-night weather cycle.</p>
+            <ul class="feat-list">
+              <li><span class="ico">◈</span> 180 s dawn / day / sunset / starry night + rain/fog</li>
+              <li><span class="ico">◈</span> Multi-lap circuits, ghosts &amp; countdown hill lock</li>
+              <li><span class="ico">◈</span> Full controller / gamepad support &amp; tuned lights</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== BAND 3: WORLDS GALLERY + CONTROLS BAR ========== -->
+    <section id="maps" class="band">
+      <div class="band-head">
+        <span class="panel-idx idx-cyan">02</span>
+        <h2>PLAYABLE WORLDS &amp; CONTROLS</h2>
+        <span class="band-rule"></span>
+      </div>
+
+      <div class="maps-showcase">
+        <div class="map-card">
+          <canvas class="px-canvas map-thumb" data-map="city"></canvas>
+          <div class="map-meta">
+            <strong>MISKOLC</strong>
+            <span>875 roads • 3,569 buildings • 169 m hills</span>
+          </div>
+        </div>
+        <div class="map-card">
+          <canvas class="px-canvas map-thumb" data-map="hills"></canvas>
+          <div class="map-meta">
+            <strong>LILLAFURED</strong>
+            <span>Mountain hairpins • 480 m SRTM relief</span>
+          </div>
+        </div>
+        <div class="map-card">
+          <canvas class="px-canvas map-thumb" data-map="grid"></canvas>
+          <div class="map-meta">
+            <strong>SANDBOX</strong>
+            <span>7×7 pixel grid • outer drift bypass</span>
+          </div>
+        </div>
+        <div class="map-card map-card-new">
+          <canvas class="px-canvas map-thumb" data-map="osm"></canvas>
+          <div class="map-meta">
+            <strong>ANYWHERE (OSM) <span class="tag tag-green">NEW</span></strong>
+            <span>Live import • islands • bridges • boats</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-strip">
+        <span class="ctrl-label">CONTROLS</span>
+        <div class="keys">
+          <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> DRIVE</div>
+          <div><kbd>SPACE</kbd> DRIFT</div>
+          <div><kbd>SHIFT</kbd> NITRO</div>
+          <div><kbd>L</kbd> LIGHTS</div>
+          <div><kbd>TAB</kbd> BIG MAP &amp; GPS</div>
+          <div><kbd>ENTER</kbd> RACE</div>
+          <div><kbd>R</kbd> RESET</div>
+          <div><kbd>PAD</kbd> GAMEPAD READY</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== BAND 4: ASYMMETRIC TIMELINE (CHANGELOG) + STICKY RELEASE RAIL ========== -->
+    <section class="editorial-split">
+      <!-- WIDE CHANGELOG TIMELINE -->
+      <article id="changelog" class="panel panel-red">
+        <div class="panel-head">
+          <span class="panel-idx">03</span>
+          <h2>CHANGELOG</h2>
+          <button id="cl-toggle" class="cl-toggle-btn" type="button" aria-expanded="false">SHOW ALL</button>
+        </div>
+        <div class="panel-body">
+          <div class="changelog" id="changelog-list"></div>
+        </div>
+      </article>
+
+      <!-- STICKY RELEASE / GIT SIDEBAR -->
+      <aside id="release" class="panel panel-cyan release-rail">
+        <div class="panel-head"><span class="panel-idx">04</span><h2>RELEASE / GIT</h2></div>
+        <div class="panel-body">
+          <div class="release-box">
+            <div class="release-ver">v<span data-cfg="version">0.8.4</span></div>
+            <div class="release-meta">
+              <span class="tag tag-green">LATEST</span>
+              <span class="tag">BUILD <span data-cfg="buildDate">2026-12-30</span></span>
+              <span class="tag" id="gh-status">SYNCING...</span>
+            </div>
+            <p class="release-note">Map generation hotfixes are merged: recessed water, island ponds, sloped bridge parapets, sliding guardrails &amp; modular city chunks.</p>
+          </div>
+
+          <div class="gh-stats" id="gh-stats">
+            <div class="gh-cell"><span class="gh-val" id="gh-stars">—</span><span class="gh-lbl">★ STARS</span></div>
+            <div class="gh-cell"><span class="gh-val" id="gh-forks">—</span><span class="gh-lbl">⑂ FORKS</span></div>
+            <div class="gh-cell"><span class="gh-val" id="gh-issues">—</span><span class="gh-lbl">! ISSUES</span></div>
+          </div>
+          <div class="gh-commit" id="gh-commit" hidden></div>
+
+          <div class="btn-col">
+            <a class="btn btn-primary btn-wide" data-cfg-href="playUrl" href="#">▶ PLAY IN BROWSER</a>
+            <a class="btn btn-wide" data-cfg-href="releasesUrl" href="#" target="_blank" rel="noopener">⬇ RELEASES</a>
+            <a class="btn btn-wide" data-cfg-href="repoUrl" href="#" target="_blank" rel="noopener">◆ SOURCE CODE</a>
+          </div>
+
+          <div class="sub-title">RUN LOCALLY</div>
+          <div class="terminal">
+            <button class="copy-btn" type="button" data-copy="terminal-cmd">COPY</button>
+            <pre id="terminal-cmd"><span class="t-dim">$</span> git clone <span data-cfg="repoGit">https://github.com/BordasDaniel/AnyRace.git</span>
+<span class="t-dim">$</span> cd AnyRace
+<span class="t-dim">$</span> npm install
+<span class="t-dim">$</span> npm run dev</pre>
+          </div>
+
+          <div class="stack">
+            <span class="tag">TYPESCRIPT</span>
+            <span class="tag">THREE.JS</span>
+            <span class="tag">VITE</span>
+            <span class="tag">OSM</span>
+            <span class="tag">TERRARIUM DEM</span>
+            <span class="tag">WEB AUDIO</span>
+            <span class="tag">VITEST</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ========== BAND 5: WIDE SUPPORT & FEEDBACK BAR ========== -->
+    <section id="support" class="panel panel-green support-band">
+      <div class="panel-head"><span class="panel-idx">05</span><h2>BUY ME A COFFEE &amp; FEEDBACK</h2></div>
+      <div class="panel-body support-grid">
+        <div class="support-pitch">
+          <div class="coffee-row">
+            <canvas id="coffee-canvas" class="px-canvas coffee-canvas" aria-hidden="true"></canvas>
+            <div>
+              <p class="lead">AnyRace is free and built with love (and way too much coffee). If you enjoy drifting through real cities, fuel the next update!</p>
+              <a class="btn btn-coffee" data-cfg-href="coffeeUrl" href="#" target="_blank" rel="noopener">☕ BUY ME A COFFEE</a>
+            </div>
+          </div>
+          <div class="fuel">
+            <div class="fuel-label"><span>NEXT UPDATE FUEL</span><span id="fuel-val">82%</span></div>
+            <div class="fuel-bar"><div class="fuel-fill" id="fuel-fill"></div></div>
+          </div>
+        </div>
+
+        <form class="feedback" id="feedback-form">
+          <div class="sub-title fb-title">SEND FEEDBACK</div>
+          <div class="fb-types" role="radiogroup">
+            <label><input type="radio" name="fb-type" value="bug" checked /><span>🐞 BUG</span></label>
+            <label><input type="radio" name="fb-type" value="idea" /><span>💡 IDEA</span></label>
+            <label><input type="radio" name="fb-type" value="love" /><span>♥ LOVE</span></label>
+          </div>
+          <input class="fb-input" id="fb-title" type="text" maxlength="80" placeholder="TITLE..." required />
+          <textarea class="fb-input" id="fb-body" rows="3" maxlength="1500" placeholder="TELL ME WHAT HAPPENED..."></textarea>
+          <div class="fb-actions">
+            <button class="btn btn-primary" type="submit">▶ SEND FEEDBACK</button>
+            <p class="fb-hint">Opens a pre-filled GitHub issue.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>© <span id="year">2026</span> ANYRACE // PIXEL CITY</span>
+      <span class="t-dim">MAP DATA © OPENSTREETMAP CONTRIBUTORS • DEM © AWS TERRARIUM</span>
+      <span class="insert-coin blink">INSERT COIN</span>
+    </footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
